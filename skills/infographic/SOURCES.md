@@ -40,6 +40,10 @@ Local synthesis. No upstream text, code, scripts or assets were copied; ideas we
 - Comparison run on a private approved spec: an overview SVG and a before/after SVG rendered with headless Chrome. The visual pass found collapsed spaces between tspans and fixed them with ` · ` separators; this became a rule in `references/style.md`.
 - Both briefs passed the self-containment search after the correction.
 
+## Runtime-neutral question wording (2026-12-03)
+
+User-approved wording change: replaced "question tool" / "question context" with "interactive question" so the skill does not depend on one agent runtime's tool name or fields. Behavior unchanged.
+
 ## Gaps
 
 - No behavioral eval of agents following the renderer question and the sanitizing rules.

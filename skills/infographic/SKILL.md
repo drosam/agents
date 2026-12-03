@@ -40,7 +40,7 @@ Cut:      <what was left out and why>
 
 ## Step 3: Ask for the renderer
 
-Ask one question with the question tool; skip it only when the user already named the renderer. Put the lesson, layout, title and zone outline in the question context so the user sees the plan. Options:
+Ask the user one self-contained interactive question; skip it only when the user already named the renderer. Include the lesson, layout, title and zone outline in the question itself so the user sees the plan. Options:
 
 - **Both (Recommended)**: SVG plus a paste-ready AI image brief from the same sheet
 - **SVG**: exact text, editable, no external tool
