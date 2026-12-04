@@ -317,3 +317,12 @@ Description explicitly says existing feedback, one point at a time and decision 
 - Run the strict validator in an already available compatible Python/PyYAML environment; no installation authorized.
 - Inspect runtime discovery after reload and exercise representative triage conversations before claiming trigger/adherence performance.
 - Runtime-specific tool permissions still apply; shared instructions do not grant cross-runtime access.
+
+## Review-history iteration (2026-12-04)
+
+Source: the same mining of about 190 persisted reviews and triage logs recorded in `../code-review/SOURCES.md`. Adopted after user approval:
+
+- Offer a `code-review` of the fix commits at the end of a run that committed fixes. Evidence: fix commits caused many of the regressions later found by bots and humans.
+- Queue state is initial only; the final summary is derived from latest events. Append with the edit/write tool. Evidence: several logs had Queue "fixed", Log "Skip" and summary "skipped" for one item, a duplicated block, and shell appends.
+- Deferrals to later work need an existing ticket. Evidence: one cleanup concern was deferred to "ticket 08" across 4 PRs and raised 5 times.
+- External tool labels are claims verified in both directions; metric-only items are Skip candidates. Evidence: bot "High" items were often unreachable, a "safe to ignore" item was a real bug, and coupling-score findings were almost always rejected.
