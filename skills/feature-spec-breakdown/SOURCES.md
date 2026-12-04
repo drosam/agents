@@ -55,6 +55,10 @@ Stop rationale: upstream current revision, a canonical splitting guide, the form
 
 Previously `prd-to-todos` → `feature-spec-to-todos`; derived from mattpocock `to-tickets` (revision c55ee46) with local todo tool, identity, and approval contracts. See the repository README's upstream sources table.
 
+## Ticket writing extracted to create-ticket (2026-12-04)
+
+User-directed: ticket format, writing rules, single-ticket review and publishing moved to the new `create-ticket` skill so `review-triage` follow-ups share them; this skill calls it in caller mode. `references/ticket-template.md` became `references/index-template.md` (index only, with `Breakdown: none` and a `## Follow-ups` section owned by `create-ticket`); `references/publishing.md` moved to `create-ticket`. Slicing, coverage, consistency and gates unchanged.
+
 ## Runtime-neutral question wording (2026-11-18)
 
 User-approved wording change: replaced "question tool" with "ask the user interactively" / "interactive question" so the skill does not depend on one agent runtime's tool name. Behavior unchanged: still ask even for one candidate, and report a blocker when asking is unavailable. Related review-triage iteration: thinking-only tool calls hid content the agent called "shown above".

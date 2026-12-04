@@ -33,12 +33,13 @@ All paths below are relative to `<work-area>`, not the current worktree, this re
     spec.md                       # what and why; acceptance criteria
     plan.md                       # how; design, constraints, validation
     notes.md                      # grill-with-docs interview recovery notes
-    tickets/index.md              # breakdown outline, statuses, coverage
-    tickets/NN-<slug>.md          # one reviewed ticket per file
+    tickets/index.md              # breakdown outline, statuses, coverage; Follow-ups section
+    tickets/NN-<slug>.md          # one reviewed ticket per file (breakdown or create-ticket)
     diagrams/NN-<slug>.svg        # engineering-diagrams output; diagrams/README.md maps sources
     infographic/<name>.svg        # infographic output; <name>-brief.md is a paste-ready image prompt
     reviews/                      # code-review / review-triage / pr-review artifacts
   context/CONTEXT.md              # shared domain glossary
+  context/trackers.md             # create-ticket remembered tracker destinations (no credentials)
   context/CONTEXT-MAP.md          # optional multi-context map
   context/<context>/CONTEXT.md    # optional per-context glossary
   decisions/NNNN-<decision>.md    # approved architecture decisions
@@ -57,6 +58,7 @@ This convention governs generated working documents, not application source, tes
 | `create-plan` | Research and agree technical design | `<work-area>/work/<work-id>/plan.md` |
 | `to-feature-spec` (formerly `to-prd`) | Capture agreed requirements, not a new interview | `<work-area>/work/<work-id>/spec.md` |
 | `feature-spec-breakdown` (formerly `feature-spec-to-todos`) | Agree slice list, review each ticket, then optionally create todos or publish to a named tracker | `<work-area>/work/<work-id>/tickets/`; todos with `spec:<Work-ID>` prefix |
+| `create-ticket` | Draft one or a few tickets (bug, feature, chore, spike), dedupe, review, then optionally publish; ticket format and publishing used by breakdown and review-triage | `<work-area>/work/<work-id>/tickets/NN-<slug>.md`, `## Follow-ups` in `tickets/index.md` |
 | `engineering-diagrams` | Draw, update or review SVG diagrams grounded in the selected spec/plan | `<work-area>/work/<work-id>/diagrams/` |
 | `infographic` | One-image visual summary of a spec, plan, PR, session or text | `<work-area>/work/<work-id or slug>/infographic/` |
 | `grill-with-docs` | Challenge design, settle terms, offer significant ADRs | `<work-area>/work/<work-id>/notes.md`, `<work-area>/context/` and `decisions/` |

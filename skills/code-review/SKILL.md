@@ -72,7 +72,7 @@ Perform this pass for every review; mark it inapplicable only with a reason, suc
 6. Compare against both recent merged code and confirmed deployed code when available. If deployment evidence is unavailable, label it `recent merged precedent; deployment unverified`. Do not access production or broaden credentials to fill this gap.
 7. Compare semantics: canonical helper/owner, error handling, permissions, transactions, retries, query/scoping strategy, tests, flags, configuration, and observability. Decide `consistent`, `justified departure`, `risky divergence`, or `insufficient evidence`, citing path plus revision/PR and rationale.
 8. For changed runtime contracts, check coexistence with deployed producers/consumers, queued old jobs, stored payloads, caches, schema versions, and flags. Check expand-contract sequencing and rollback, not just the final all-new state.
-9. Build a prior-decision ledger from this branch series and, for stacked PRs, the base branch series: earlier `review.md` findings and challenges, `triage.md` decisions, accepted risks and deferrals with their stated reasons. Withhold it from blind workers. During synthesis, mark each candidate `new`, `previously decided: <decision> (<review-id> #<item>)` or `resolved at <rev>`. Do not raise a decided item again unless the code or evidence changed; when re-raising, cite the decision and what changed. A deferral that names a ticket needs that ticket to exist; otherwise flag the untracked deferral once.
+9. Build a prior-decision ledger from this branch series and, for stacked PRs, the base branch series: earlier `review.md` findings and challenges, `triage.md` decisions, accepted risks and deferrals with their stated reasons. Withhold it from blind workers. During synthesis, mark each candidate `new`, `previously decided: <decision> (<review-id> #<item>)` or `resolved at <rev>`. Do not raise a decided item again unless the code or evidence changed; when re-raising, cite the decision and what changed. A deferral that names a ticket needs that ticket to exist, as a tracker issue or a local `<work-area>/work/<work-id>/tickets/NN-*.md` file; otherwise flag the untracked deferral once.
 
 Recency and deployment are evidence of use, not proof of correctness. Do not recommend copying a recently deployed flaw. Report a pattern difference only with a violated rule/invariant or concrete maintenance/behavior cost. Unrelated old defects stay outside the change's findings and go under `## Other observations`; newly exposed/worsened defects belong in the review. If live-version compatibility matters and cannot be established, leave that dimension unchecked and the review incomplete.
 
@@ -259,7 +259,7 @@ Pre-existing or out-of-scope problems noticed during review. They do not change 
 - `path:line` - Short title naming the problem.
   Problem: What can go wrong, in plain words.
   Evidence: What was inspected; say if it is unconfirmed.
-  Follow-up: Suggested next step, such as a separate fix, ticket or check.
+  Follow-up: Suggested next step, such as a separate fix, ticket (via `create-ticket` after triage) or check.
 
 ## Coverage
 - Target: base..head, diff cmd, stability.

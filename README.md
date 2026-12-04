@@ -23,7 +23,8 @@ flowchart TD
         grill["grill-with-docs (grill me)<br/>work/&lt;id&gt;/notes.md<br/>context/CONTEXT.md<br/>decisions/NNNN.md"]
         plan["create-plan<br/>work/&lt;id&gt;/plan.md"]
         spec["to-feature-spec<br/>work/&lt;id&gt;/spec.md"]
-        breakdown["feature-spec-breakdown<br/>tickets/NN-*.md<br/>optional todos / tracker"]
+        breakdown["feature-spec-breakdown<br/>tickets/index.md, slicing, coverage"]
+        ticket["create-ticket<br/>tickets/NN-*.md<br/>dedupe, review, optional todos / tracker"]
         diagrams["engineering-diagrams<br/>diagrams/NN-*.svg"]
         infographic["infographic<br/>infographic/*.svg, *-brief.md"]
         grill <--> plan
@@ -71,7 +72,9 @@ flowchart TD
     voice["writing-for-humans<br/>voice for published text"]
     prr -.-> voice
     triage -.->|code-host replies| voice
-    breakdown -.->|ticket prose| voice
+    ticket -.->|ticket prose| voice
+    breakdown -->|caller mode| ticket
+    triage -->|Ticket: follow-ups| ticket
 
     gate -->|new or selected work| S1
     gate -->|standalone task| S2
@@ -128,6 +131,7 @@ Each skill's `SOURCES.md` records full provenance, decisions and validation. "Ba
 | code-review | Local | Google eng-practices; OWASP |
 | commit | Local | [getsentry/skills](https://github.com/getsentry/skills/tree/c2f99a5b04b4cd992ec3022d7c2c3e23e938d241) `commit` |
 | create-plan | Local | [getsentry/skills](https://github.com/getsentry/skills/tree/c2f99a5b04b4cd992ec3022d7c2c3e23e938d241) `skill-writer` |
+| create-ticket | Local (extracted from feature-spec-breakdown) | - |
 | debug | Local | - |
 | engineering-diagrams | Local | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design/tree/0eeda75a708f419560d5e032693618bb9954f17b) (MIT); [yizhiyanhua-ai/fireworks-tech-graph](https://github.com/yizhiyanhua-ai/fireworks-tech-graph/tree/1ca1ff9cfcb67893a43d32b9ef3a1b782c44a46f) (MIT); C4 model; Agile Modeling |
 | feature-spec-breakdown | [mattpocock/skills](https://github.com/mattpocock/skills/tree/9e2abf8611a345efbf779aacb171cff015bcdeb6) `to-tickets` | - |

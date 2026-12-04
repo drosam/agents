@@ -326,3 +326,7 @@ Source: the same mining of about 190 persisted reviews and triage logs recorded 
 - Queue state is initial only; the final summary is derived from latest events. Append with the edit/write tool. Evidence: several logs had Queue "fixed", Log "Skip" and summary "skipped" for one item, a duplicated block, and shell appends.
 - Deferrals to later work need an existing ticket. Evidence: one cleanup concern was deferred to "ticket 08" across 4 PRs and raised 5 times.
 - External tool labels are claims verified in both directions; metric-only items are Skip candidates. Evidence: bot "High" items were often unreachable, a "safe to ignore" item was a real bug, and coupling-score findings were almost always rejected.
+
+## Ticket via create-ticket (2026-12-04)
+
+User-directed: triage sessions kept producing follow-up tickets with no shared format. **Ticket** now calls the new `create-ticket` skill in caller mode: a local ticket file under the review's Work-ID (its path satisfies the deferral-needs-a-ticket rule), Step mode reviews inline, Table mode drafts during execution and reviews at end of run, and one publish question follows the final summary. Published URLs are logged and cited in code-host replies. Autopilot still parks Ticket rows. Fallback when `create-ticket` is missing: the old drafted title/body in `triage.md`.
