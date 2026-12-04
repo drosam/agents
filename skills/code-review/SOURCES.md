@@ -380,3 +380,32 @@ Four inspected publishers plus Google/OWASP cover complementary orchestration, c
 ## Runtime-neutral question wording (2026-11-18)
 
 User-approved wording change: replaced "question tool" with "ask the user interactively" so the skill does not depend on one agent runtime's tool name. Behavior unchanged: still ask even for one candidate, and report a blocker when asking is unavailable. Related review-triage iteration: thinking-only tool calls hid content the agent called "shown above".
+
+## Review-history iteration (2026-12-04)
+
+Source: about 190 persisted review folders from 21 work items in three repositories (Oct-Dec 2026), each with `review.md` and usually `triage.md`. About 60 are verbatim snapshots of external reviews: human reviewers, Copilot, Devin, Graphify and documentation bots. Eight read-only workers extracted triage outcomes, severity disputes, misses and external themes. Counts are approximate and come from triage decision lines. Evidence stays in the private work area; no customer data or code is copied here.
+
+Observed signals:
+
+- About 27-35% of local items were skipped. P1s were almost never skipped. Skips clustered in "pre-existing / not a regression", "rare or unreachable", already decided earlier, and keep-current challenges (for example 13/13 spec challenges declined in one series, about 9 keep-current challenges in another).
+- Items accepted at close to 100%: tests proven useless by a revert (they still passed), stale feature docs, rule-file breaches and bugs with a reproduction.
+- Most repeated user questions: "pre-existing?", "how often?", "how did it work before?", "explain better".
+- Same items raised again 3-5 times across rounds and by bots after a decision.
+- Main misses: regressions introduced by fix commits; guards applied to one entry point while sibling endpoints, API params, fallback queries or serializers bypassed them; review-policy rules (single-caller helpers, raw HTML, tenant-scoped queries) missed locally but caught by external reviewers 4+ times; non-standard CI linters not run.
+- Fail-first skips (added 2026-11-27) parked real 500s from malformed remote responses and a draft-loss window; humans and bots raised both again.
+- External humans: about 90% acceptance. They focused on reuse, repo idioms, blast radius of changes to shared components, file growth and PR-body drift. Bot behavior bugs were usually valid; Graphify metric findings and bot severity labels were unreliable.
+
+| Decision | Status | Rationale |
+| --- | --- | --- |
+| Prior-decision ledger across branch and stacked-base series | adopted | Repeated items and bot re-raises; suppress unchanged decided items, cite the decision when re-raising |
+| `Origin` and `Reach` on every finding | adopted | The most repeated user questions and the largest skip reason |
+| Impact x reach severity, blocking-label consistency, conditional blockers | adopted | Rare P2 "fix before merge" items skipped; a P1 dependent on production state dismissed; P2 `[blocking]` with READY verdicts |
+| Narrow fail-first exclusions | adopted | Real 500s and data loss were skipped, then raised again externally |
+| Review-policy discovery and per-rule ledger | adopted | Rule breaches missed locally, caught externally; file-level `checked` hid misses |
+| Revert-in-scratch-worktree mutation proof | adopted (opt-in) | High acceptance when proven; triage spent turns proving unrun claims; useless suggested checks |
+| CI-derived validation ledger | adopted | CI-only linter and schema-version spec failures after a "no failure" claim |
+| Entry-point completeness and UI parity checks | adopted | Sibling-endpoint, API-filter, fallback-path, affordance and base-vs-head misses |
+| Compact output, recommend-only challenges, fix-direction and absence-claim checks | adopted | Reviews of 17-54 KB, batch omissions, wrong fix suggestions and false absence claims |
+| Top-N finding cap | rejected | Conflicts with the no-cap contract; compaction used instead |
+| Repository-specific checklists | rejected | User decision: discover and apply the project's local rules instead; the per-rule ledger covers the recurring misses generically |
+| Default single round for small diffs | adopted | Small diffs got mostly repeated findings from a second round at double cost (one PR: 3 rounds, 12 findings, 10 dropped) |

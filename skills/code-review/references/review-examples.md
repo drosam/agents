@@ -22,6 +22,7 @@ Synthetic calibration cases, not findings about the current repository or execut
 - [16. Same-identity events](#16-repeated-action-with-unchanged-record-identity)
 - [17. Repair closure](#17-repair-closure-without-revision-confusion)
 - [18. Approach and spec challenges](#18-approach-and-spec-challenges-without-verdict-inflation)
+- [19. Prior decisions, origin and reach](#19-prior-decisions-origin-and-reach-before-severity)
 
 ## 1. Happy path: complete review without invented issues
 
@@ -185,3 +186,11 @@ Spec variant: the spec says "exclude cancelled orders" but also "include every o
 Robust variant: an ADR chose polling because the export host cannot reach the job scheduler. The approach worker cites the ADR and returns `Current approach is sound.` with the considered list, unless it finds evidence the network constraint no longer holds. With no requirements source beyond "review this diff", the review records `spec: n/a - no requirements source` and launches no spec worker without asking the user.
 
 Anti-pattern: mark the review BLOCKED because a cleaner architecture exists, file "use events instead" as a P2 finding, propose cutting the export format (simplicity's job) or restate the spec as a concern. Correction: keep same-scope design alternatives and spec soundness questions under Challenges with tradeoffs and a decision, route scope cuts to simplicity, raise severity only for verified reachable defects, and do not re-raise a challenge the user already decided without new evidence.
+
+## 19. Prior decisions, origin and reach before severity
+
+Input: the third review of a branch. The earlier triage skipped "list caps at 1000 loaded rows" as rare. A new fix commit moved a ref read into a render-time snapshot. A worker flags the row cap again as P2, and another flags a 500 when a remote server sends `Content-Length: abc`.
+
+Correct: the prior-decision ledger shows the cap was decided and its code is unchanged. Suppress it and count it under Coverage Prior decisions. Diff the fix commit: the snapshot freezes Retry on page two, so report it with `Origin: introduced by <fix-sha>` and the user path. The 500 comes from untrusted external input, so it is a finding, not a fail-first skip, even though it is rare. Check the base revision before calling anything a regression.
+
+Anti-pattern: raise the cap again at higher severity because an external bot also flagged it, mark a theoretical race P2 "fix before merge" with no interleaving, or label a P2 `[blocking]` while the verdict is READY. Correction: cite the prior decision unless evidence changed, rate by impact and reach, give races a concrete interleaving or move them to P3 or a gap, and keep blocking labels and verdict consistent. Bot severity is a claim to verify, not evidence.

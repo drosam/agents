@@ -33,6 +33,6 @@ If the skill is unavailable, use the coordinator's supplied contract and complet
 
 ## Output
 
-Return every supported finding with severity/blocking rationale, `path:line`, trigger, impact, traced evidence, counterevidence, smallest sound fix direction and regression-check suggestion. Write short, complete sentences using the shared skill's `Problem:`, `Evidence:`, `Fix:` and `Check:` format; security findings also state the abuse scenario and prerequisites. Label static traces as static evidence, not executed reproductions.
+Return every supported finding with severity/blocking rationale, `path:line`, trigger, impact, traced evidence, counterevidence, smallest sound fix direction and regression-check suggestion. Write short, complete sentences using the shared skill's `Problem:`, `Origin:`, `Reach:`, `Evidence:`, `Fix:` and `Check:` format. Origin says introduced, worsened or pre-existing with base-revision evidence; Reach names the triggering user or API path; security findings also state the abuse scenario and prerequisites. Label static traces as static evidence, not executed reproductions.
 
 Include checked/not-applicable/unchecked coverage with reasons and sources: entry points and trust boundaries traced, data/migration and rollout paths, developer-setup and feature-gate states, and exact evidence gaps or tool failures. With no findings, say `No actionable findings in reviewed scope.` and include coverage. The coordinator owns the final full-review verdict and durable report.

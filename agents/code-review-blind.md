@@ -32,6 +32,6 @@ Remain read-only. No nested workers, edits, installs, production access, publica
 
 ## Output
 
-Return every supported finding with `path:line`, trigger, impact, evidence, counterevidence, smallest fix direction and regression-check suggestion. Use the supplied severity definitions and explain blocking status. End with checked/not-applicable/unchecked coverage, inspected sources, exact check results and tool failures.
+Return every supported finding with `path:line`, trigger, origin (introduced, worsened or pre-existing, from base-revision code), reach (triggering user or API path), impact, evidence, counterevidence, smallest fix direction and regression-check suggestion. Use the supplied severity definitions and explain blocking status. End with checked/not-applicable/unchecked coverage, inspected sources, exact check results and tool failures.
 
 With no findings, say `No actionable findings in reviewed scope.` and still return coverage. Never imply withheld or unavailable evidence was checked.

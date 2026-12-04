@@ -6,8 +6,9 @@ Read this file immediately before dispatching review workers. A round is an inde
 
 - An explicit `rounds=N` or equivalent request wins. Accept only integers from 1 through 3. For an invalid explicit value, stop and ask for a valid value; never clamp it silently.
 - A quick full-dimension review or an explicitly narrowed review uses 1 round unless the user supplies another valid count.
+- A small change uses 1 round by default: at most about 150 changed non-test lines in at most 5 non-test files, with no migration, schema, authentication, permission, payment, tenant-boundary or other security-sensitive path. Record `rounds: 1 (small change: <lines> lines, <files> files)`. A second round mostly repeated the first on small diffs while doubling cost.
 - Every other review uses 2 rounds by default. Do not ask for confirmation.
-- Use 3 rounds only when explicitly requested. Diff size changes scope partitioning, not the sample count.
+- Use 3 rounds only when explicitly requested. Beyond the small-change rule, diff size changes scope partitioning, not the sample count.
 
 Each full round runs these roles:
 
@@ -47,7 +48,7 @@ For an explicitly narrowed review, list only the applicable roles and total, and
 
 ## 2. Prepare shared inputs once
 
-The coordinator owns scope, requirements, rules, documentation, history, deployment context and validation inventory. Resolve them once, then give every sampled worker the same immutable target and the evidence packet allowed for its role. Do not repeat spec discovery, documentation/history collection, static checks or deployment lookup per round.
+The coordinator owns scope, requirements, rules, documentation, history, deployment context and validation inventory. Resolve them once, then give every sampled worker the same immutable target and the evidence packet allowed for its role. Do not repeat spec discovery, documentation/history collection, static checks or deployment lookup per round. Build the rule ledger and the prior-decision ledger once (skill sections 2 and 3). Give the rule ledger to every worker, including blind. Give the prior-decision ledger only to intent-aware workers, labeled as history, so they can flag changed evidence instead of rediscovering decided items.
 
 Use these four dimensions in every full round:
 
@@ -128,8 +129,9 @@ After every worker returns:
 3. Record support by distinct round: `found by 1/2 rounds` or `found by 2/2 rounds`. Multiple intent-aware dimensions in one round still count as one supporting round. When rounds used different models, name the models that found it, for example `found by 2/2 rounds (2 models)`; model diversity is attribution only, like agreement. Record blind support separately as `blind x/N` and challenge recurrence as `raised by x/N rounds`; neither counts as round agreement.
 4. Treat agreement only as a confidence/tie-breaking signal. It is not evidence, does not establish correctness and never raises severity or promotes a challenge.
 5. Validate every unique candidate once through the normal synthesis procedure: inspect the full path, strongest counterevidence, requirements and safe checks. Drop disproven candidates and unsupported challenges; retain consequential uncertainty as a gap.
-6. Preserve every supported actionable finding and every supported challenge. No vote threshold and no top-N cap across rounds.
+6. Match every candidate against the prior-decision ledger. Suppress previously decided items whose code and evidence are unchanged and count them in the Coverage Prior decisions line. Re-raise only with the cited decision and what changed. External reviewers' severity labels are claims; verify reach before using them.
+7. Preserve every supported actionable finding and every supported challenge. No vote threshold and no top-N cap across rounds.
 
 Report round completion per role, blind/simplicity/approach/spec coverage and worker failures. Perform static checks, final scope/worktree stability checks, artifact persistence and readiness synthesis once against the pinned target.
 
-For follow-up reviews, the coordinator verifies the repair-closure ledger across affected code, callers, tests, docs/PR claims and newly applicable rules before the verdict. Gather prior findings and earlier challenge decisions once as shared historical evidence for intent-aware workers, never as another current sample's output; keep all such findings, decisions and rationale withheld from blind workers. Do not re-raise a challenge the user already decided unless new evidence changes it. Preserve unresolved obligations and distinguish old misses from later repair-induced issues rather than carrying an earlier clean verdict forward.
+For follow-up reviews, the coordinator verifies the repair-closure ledger across affected code, callers, tests, docs/PR claims and newly applicable rules before the verdict. Gather prior findings and earlier challenge decisions once as shared historical evidence for intent-aware workers, never as another current sample's output; keep all such findings, decisions and rationale withheld from blind workers. Do not re-raise a finding or challenge the user already decided unless new evidence changes it. Diff every fix commit since the prior review against its own tests, callers and shared state. Preserve unresolved obligations and distinguish old misses from later repair-induced issues rather than carrying an earlier clean verdict forward.
