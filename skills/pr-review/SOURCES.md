@@ -12,7 +12,9 @@ Worker rules shared with review-triage: batching, failure-to-C and main-agent re
 
 Unchanged: the earlier rejections of automatic omissions, automatic event choice, pending remote reviews, publication without exact-preview authorization, and comment caps.
 
-Desk cases (expected, not runtime): 12 items -> table, no mode question; `one by one` request -> Step; `go A B` -> C pending; head moves after the table -> affected item back to C; serious race with unverified reachability -> C; table approval never reaches publication without the preview question.
+Confidence calibration: mirrors review-triage's settle-before-C, second pass, C1/C2 split, `go all` and saved preferences (see review-triage/SOURCES.md). The one outgoing feedback log showed 4 of 8 A Keep items reversed to Omit after the user asked whether the trigger could actually happen, so A Keep now requires a traced real entry point.
+
+Desk cases (expected, not runtime): nil-capable helper with no caller passing nil -> B or C2, not A; 12 items -> table, no mode question; `one by one` request -> Step; `go A B` -> C pending; head moves after the table -> affected item back to C; serious race with unverified reachability -> C; table approval never reaches publication without the preview question.
 
 ## Whole-review shortlist
 
