@@ -16,7 +16,7 @@ Published: — | todo <ID> | <tracker key/URL>
 
 ## Context
 
-Why this ticket exists and what it builds on. For a follow-up, say where it was found in public terms (PR or comment URL, release, incident), never a local path. Links: [Figma <frame>](<url with node-id>), ![<what it shows>](./assets/NN-<name>.png), docs/threads.
+Why this ticket exists and what it builds on. For a follow-up, say where it was found in public terms (PR or comment URL, release, incident), never a local path, local/agent review, triage item, or finding number; with no public source, describe the problem alone. Links: [Figma <frame>](<url with node-id>), ![<what it shows>](./assets/NN-<name>.png), docs/threads.
 
 ## Description
 

@@ -64,7 +64,7 @@ Show the full ticket and ask: **Accept / Edit / Split / Reject** (callers may ad
 
 ## 6. Publish
 
-Standalone: after acceptance, ask **Publish to tracker** (propose the remembered destination when one exists), **Create todo**, **Both**, or **Keep local**. Caller mode: the caller asks and names the publish set. Read `references/publishing.md` before creating anything. Publish only after explicit approval of the exact preview, then record IDs/URLs and update the remembered destination as that reference describes.
+Standalone: after acceptance, ask **Publish to tracker** (propose the remembered destination when one exists), **Create todo**, **Both**, or **Keep local**. Caller mode: the caller asks and names the publish set. Read `references/publishing.md` before creating anything. In both modes, run its local-reference scan on every tracker title and body; never create while a local reference remains. Publish only after explicit approval of the exact sanitized preview, then record IDs/URLs and update the remembered destination as that reference describes.
 
 ## 7. Report
 
@@ -76,6 +76,6 @@ Return: ticket path(s), type, status, duplicate-check result, published IDs/URLs
 - Never edit a spec, plan, ADR, `review.md`, or `triage.md`; report needed changes instead.
 - Never stage or commit work artifacts or legacy in-repo `.agent-work/` files. Never put secrets or customer data in tickets or `trackers.md`.
 - Never publish without an explicit destination and preview approval.
-- Work-area artifacts are local: never link or mention spec, plan, ADR, review, triage, ticket-file, asset, or work-area paths in third-party output. Local todos may point to ticket files.
+- Work-area artifacts are local: never link or mention spec, plan, ADR, local review, triage, ticket-file, asset, or work-area paths, names, or identifiers (finding numbers, review IDs, story numbers) in third-party output. Local todos may point to ticket files.
 
 For worked cases (standalone bug, triage follow-up in caller mode, duplicate found, anti-pattern ticket), read `references/examples.md`.

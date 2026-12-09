@@ -6,7 +6,7 @@
 - Modes: standalone runs all sections; caller mode runs only named sections, never asks the publish question unless asked, and never edits caller artifacts.
 - Identity: explicit path, session confirmation (caller's pinned Work-ID), or validated reciprocal link; otherwise ask, including New Work-ID. New Work-ID creates only `tickets/`.
 - Gates: duplicate check before writing; full ticket accepted individually; publication only for accepted tickets after explicit destination and exact-preview approval. A remembered destination is a proposal, never approval.
-- Boundaries: no spec/plan/ADR/review/triage edits, no implementation, no staging work artifacts, no secrets/customer data, no tracker-specific default. Bodies are outcome-focused; implementation detail only when necessary and source-backed. Local headers never published or mapped to Linear/Jira. Third-party output never mentions local paths.
+- Boundaries: no spec/plan/ADR/review/triage edits, no implementation, no staging work artifacts, no secrets/customer data, no tracker-specific default. Bodies are outcome-focused; implementation detail only when necessary and source-backed. Local headers never published or mapped to Linear/Jira. Third-party output never mentions local paths, local artifacts (spec, plan, ADR, local review, triage) or their identifiers; a local-reference scan gates every tracker create and final-pass update.
 - Recovery: stable IDs; partial publish records created IDs and searches the target before retry; forward links resolved in an approved final pass.
 
 ## Validation
@@ -20,6 +20,7 @@
   5. Duplicate match -> Use existing / Update draft / Create anyway; tracker issue never edited.
   6. No confirmed work -> ask with New Work-ID option; never pick by branch or slug.
   7. Remembered destination -> proposed, still confirmed; no credentials stored.
+  8. Ticket body says "flagged in local review, triage #7; see spec story 3" -> publish preview rewrites it to standalone facts plus public PR URL, reports scan rewrites; local ticket file unchanged.
 
 ## Limits
 
