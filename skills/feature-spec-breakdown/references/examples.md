@@ -45,9 +45,9 @@ Bad ticket: three paragraphs restating the spec, acceptance criterion "filter wo
 
 Correct: two-line Context, short prose Description, criteria like "Selecting collection A shows only A's products" and "Clearing the filter restores the full list". Use Description bullets only when genuinely separate constraints are easier to scan; do not format each sentence as its own bullet.
 
-Bad ticket: prescribe a new `CollectionFilterService`, endpoint parameters, database indexes, and an ordered file-by-file coding sequence when the approved plan does not require them.
+Bad ticket: copy the plan's design into the ticket - a new `CollectionFilterService`, endpoint parameters, database indexes, a file-by-file coding sequence, "(system spec)" in a criterion - because the approved plan describes them.
 
-Correct: describe the observable filtering behavior and constraints. Include a schema, API, or code pointer only when an approved plan/ADR mandates it or compatibility, security, migration, or material ambiguity makes it necessary. Include only that detail; keep spec, plan, and ADR citations in the `Source` header or index, never the body.
+Correct: describe the observable filtering behavior; the plan's design stays in the plan and the developer decides how to build it. Keep a plan decision only when another ticket depends on it: if 02 reads the collection filter from the URL that 01 writes, 01 states "the selected collections are kept in the page URL so other screens can reuse them". Keep spec, plan, and ADR citations in the `Source` header or index, never the body.
 
 ## Customer data in a screenshot
 

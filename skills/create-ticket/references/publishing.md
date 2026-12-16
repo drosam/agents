@@ -50,7 +50,7 @@ Destination: when `<work-area>/context/trackers.md` exists, propose its matching
 
 Use the tool the user names (MCP, CLI such as `gh`, or API) and inspect its actual parameters first. If no permitted tool exists, stop and hand over the ticket text for manual creation.
 
-Issue body: only the ticket's body sections (Context, Description, Steps to reproduce, Questions, Acceptance criteria). Never publish or map the local `Type`, `Status`, `Blocked by`, `Source`, `Origin`, or `Published` headers to Linear/Jira. Do not add spec, plan, ADR, review, or triage citations. Never publish, link, or mention local spec, plan, ADR, glossary, review, triage, ticket-file, asset, or work-area paths or filenames; the local-reference scan enforces this.
+Issue body: only the ticket's body sections (Context, Description, Steps to reproduce, Questions, Acceptance criteria, and Notes for the developer when present). Never publish or map the local `Type`, `Status`, `Blocked by`, `Source`, `Origin`, or `Published` headers to Linear/Jira. Do not add spec, plan, ADR, review, or triage citations. Never publish, link, or mention local spec, plan, ADR, glossary, review, triage, ticket-file, asset, or work-area paths or filenames; the local-reference scan enforces this.
 
 Resolve every body link or plain reference to another ticket as a Markdown hyperlink to that ticket's destination issue URL. If a target URL exists, replace the reference before creation. For forward references within the same publish batch, create the issues first, record all URLs, then update the affected bodies in the approved final pass. Completion requires no local ticket links, plain unresolved ticket references, or inaccessible placeholders in published bodies.
 

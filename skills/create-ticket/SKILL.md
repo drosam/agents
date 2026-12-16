@@ -47,16 +47,27 @@ Write `tickets/NN-<slug>.md` with `Status: draft`, using `references/ticket-temp
 
 - Write prose with `writing-for-humans`; this section and the template win on structure and content.
 - Complete and well described, but terse: no filler, no copied spec, review, or thread prose. Description defaults to short prose; use a list only when distinct requirements are clearer scanned separately.
-- Default to outcomes and constraints, not implementation. Omit file changes, code symbols, component/class names, algorithms, schema/API shapes, and coding sequences.
-- Include only the minimum implementation detail necessary because an approved plan or ADR mandates it, compatibility/security/data migration depends on it, or the ticket would otherwise be materially ambiguous. State why without citations in the body; record sources only in the `Source`/`Origin` header and index. Never invent solution details.
-- A necessary code pointer uses path + symbol and the commit SHA it was read at. No line numbers or long snippets.
+- Explain the problem, not your suggested solution. Describe the result, not the recipe: what users or callers get, what must stay true, and what is out of scope. How to build it is the developer's decision.
+- Findings yes, prescriptions no:
+  - Finding: observed or suspected facts about current behavior, cause, data or errors. Put them in Context and separate facts from speculation: `observed` (repro, logs, data) versus `suspected` (read in code, not reproduced).
+  - Prescription: what to change or create and how - files, classes, methods, new names, data model, locks, migrations, libraries, config source, sequencing, or which tests to write. Leave it out of every section.
+- Code locations: only when really needed or confirmed, only in Context, framed as a quick-look hint that decides nothing: "From a quick look: `path` - `symbol` (read at <SHA>). A hint, not a decision." No line numbers or long snippets.
+- Inputs often carry fixes: a fix discussed in the conversation, a review's `Fix:`/`Recommend:`, a triage verdict, or a plan's design. They are not facts about the problem; keep the outcome they serve and drop the fix.
+- Exceptions, minimum detail only, written as constraints:
+  - The code is the subject: refactor, dependency upgrade, flag removal, data repair, or another chore whose done state is a code change.
+  - A real external constraint: a shipped public API contract, an explicit client or compliance requirement, or a decided ADR. Confirm it with the user before writing it.
+  - Breakdown caller only: a contract another ticket depends on (for example a field a later ticket consumes), stated as the contract, not how to build it.
+- Add `## Notes for the developer` only when the user explicitly asks to keep a suggested approach; label it non-binding. Never add it on your own.
+- Acceptance criteria describe observable behavior, including the case that used to fail. Never name tests, test types, specs or files; testing belongs to the team's definition of done.
+- Before review, reread the body for prescriptions (paths, class or method names, "add a", "use", "store", "migration", "spec", "credentials", "lock"). Rewrite each as an outcome or a labeled finding, or keep it only under an exception.
+- Never cite spec, plan, ADR, review or triage in the body; record sources only in the `Source`/`Origin` header and index. Never invent facts or solution details.
 - Link other tickets as relative Markdown links (`[NN](./NN-slug.md)`), never plain numbers, so publishing can resolve them.
 - Add Figma links (with node IDs), docs, threads, and screenshots only when the user provides or approves them. Copy local images into `tickets/assets/` and link relatively. Ask before storing any image that may show customer data or secrets.
 - IDs are stable: never renumber. Splits get new numbers; merged tickets become `merged into NN`; removed ones `rejected`.
 
 ## 5. Review
 
-Show the full ticket and ask: **Accept / Edit / Split / Reject** (callers may add options such as Merge or Defer).
+Show the full ticket and ask: **Accept / Edit / Split / Reject** (callers may add options such as Merge or Defer). Name any exception detail or code hint it keeps so the user can drop it.
 
 - Apply edits to the file in the same turn and update its status in the file and index.
 - Editing an accepted ticket returns it to `draft`.
@@ -78,4 +89,4 @@ Return: ticket path(s), type, status, duplicate-check result, published IDs/URLs
 - Never publish without an explicit destination and preview approval.
 - Work-area artifacts are local: never link or mention spec, plan, ADR, local review, triage, ticket-file, asset, or work-area paths, names, or identifiers (finding numbers, review IDs, story numbers) in third-party output. Local todos may point to ticket files.
 
-For worked cases (standalone bug, triage follow-up in caller mode, duplicate found, anti-pattern ticket), read `references/examples.md`.
+For worked cases (standalone bug, triage follow-up in caller mode, duplicate found, anti-pattern tickets including a prescribed fix, code-is-the-subject exception), read `references/examples.md`.
