@@ -156,7 +156,7 @@ Require a concrete maintenance cost or cited applicable rule, not a smell label 
 
 For every candidate:
 
-1. Anchor it to changed code or a newly affected integration path. Record `Origin`: introduced, worsened or pre-existing, backed by base-revision evidence (`git show <base>:<path>` or a base run). Record `Reach`: the user or API path that triggers it and who can take it; say when frequency is unknown. For an explicit whole-file audit, findings may concern existing defects within the selected files and their traced impact; label their provenance.
+1. Anchor it to changed code or a newly affected integration path. Record `Origin`: introduced, worsened or pre-existing, backed by base-revision evidence (`git show <base>:<path>` or a base run). Record `Reach`: the user or API path that triggers it and who can take it; say when frequency is unknown, and state production evidence (customer reports or observed occurrences) or `no reports found`. For an explicit whole-file audit, findings may concern existing defects within the selected files and their traced impact; label their provenance.
 2. State the precise input/state/timing or applicable rule. Re-read the full path and strongest counterevidence (guards, tests, docs, recent implementations).
 3. Reproduce safely when feasible, or supply a complete static trace. Never claim an unrun repro/test. Drop disproven issues; put consequential unresolved uncertainty in coverage gaps with the exact missing check.
 4. Give impact, smallest sound fix direction, and a regression check. Check the fix direction against callers, tests and load-bearing markup or selectors before proposing it; label an unchecked direction. Cite relevant docs/rules and precedent when they support the finding.

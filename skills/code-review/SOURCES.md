@@ -409,3 +409,4 @@ Observed signals:
 | Top-N finding cap | rejected | Conflicts with the no-cap contract; compaction used instead |
 | Repository-specific checklists | rejected | User decision: discover and apply the project's local rules instead; the per-rule ledger covers the recurring misses generically |
 | Default single round for small diffs | adopted | Small diffs got mostly repeated findings from a second round at double cost (one PR: 3 rounds, 12 findings, 10 dropped) |
+| Production evidence in Reach (2026-12-17) | adopted | User-approved from session lessons: findings without customer reports grew a fix PR far past its cause; Reach now states reports/occurrences or `no reports found` |

@@ -20,3 +20,7 @@ Stop: local safety contract and bounded diagnostic pattern cover relevant deltas
 ## Runtime-neutral question wording (2026-11-18)
 
 User-approved wording change: replaced "question tool" with "ask the user interactively" / "interactive question" so the skill does not depend on one agent runtime's tool name. Behavior unchanged: still ask even for one candidate, and report a blocker when asking is unavailable. Related review-triage iteration: thinking-only tool calls hid content the agent called "shown above".
+
+## Tools first, undo, indexes (2026-12-17)
+
+User-approved from session lessons. Step 5 now prefers read-only log/APM tools the agent can run and establishing request origin before console round trips; snippet rules add index checks for unbounded queries, local dry runs and no top-level constants; mutating handoffs print before-values, prepare an undo (handed over only on request) and a ticket-ready record. Evidence: users had to prompt log/APM use and request-origin checks; an all-tenant query timed out; console snippets failed on parsing and constant warnings; a repair shipped without rollback or audit record until asked.

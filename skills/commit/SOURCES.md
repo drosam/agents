@@ -20,3 +20,7 @@ Stop: local policy plus current candidate covers relevant changes. Gap: exact or
 ## Runtime-neutral question wording (2026-11-18)
 
 User-approved wording change: replaced "question tool" with "ask the user interactively" / "interactive question" so the skill does not depend on one agent runtime's tool name. Behavior unchanged: still ask even for one candidate, and report a blocker when asking is unavailable. Related review-triage iteration: thinking-only tool calls hid content the agent called "shown above".
+
+## Empty staging or diff (2026-12-17)
+
+User-approved from session lessons. Failure handling: when staging or a diff unexpectedly shows nothing, check `.git/index.lock` and retry once with `git --no-pager` instead of blaming permissions. Evidence: `git add` staged nothing intermittently (lock contention) and was blamed on permissions; a `--stat` diff printed nothing until rerun without the pager.

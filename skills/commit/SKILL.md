@@ -66,6 +66,7 @@ Create minimal, cohesive commits from current changes.
 
 - If tests/lint are relevant and not run, mention that clearly.
 - If `git status --short` shows unrelated changes, stop and ask for scope.
+- If staging or a diff unexpectedly shows nothing, check for `.git/index.lock` and retry once with `git --no-pager`; do not blame permissions without evidence.
 - If commit or a hook fails, report the redacted error and inspect status/diff for hook changes. Do not bypass hooks, blindly retry, or amend; propose the smallest fix.
 
 ## Organize multiple commits

@@ -80,7 +80,7 @@ Use the repository's work area, shared by all worktrees: `<work-area>` = `~/.age
    - Rank plausible causes with evidence for/against and one read-only check that could disprove each; do not invent alternatives just to meet a count.
    - Update hypothesis status from results. Label conclusions VERIFIED or INFERRED and cite evidence type: code inspection, runtime observation, or user-supplied output.
    - Code inspection verifies what the cited code says, not that the reported behavior occurred. Do not claim a confirmed runtime root cause or "not reproducible" from code reading alone.
-5. Request production observations only when needed.
+5. Request production observations only when needed. Before asking for console round trips, use approved read-only tools you can run yourself (log search, APM; see the repo's debugging docs), and establish early where requests came from (UI vs API, client).
 6. For production observations via approved read-only tools/MCP (monitoring, log search, dashboards, etc.):
    - Run directly, scoped narrowly (time/result bounds), redacting/minimizing sensitive fields.
    - Never use a write/mutate/ack/replay/toggle capability, even if exposed by the same tool.
@@ -119,6 +119,7 @@ When needing production data, generate snippets that:
 - Avoid `inspect` on objects if it may trigger expensive or side-effect methods. Prefer hashes of primitive columns.
 - Avoid external service clients.
 - For read-only snippets, avoid writes even inside transactions. Rollback is not enough if code has non-DB side effects.
+- Check index coverage before any query across tenants or without bounds. Run read-only snippets against the local database first; avoid top-level constants.
 
 ### Read-only snippet format
 
@@ -150,6 +151,8 @@ Use only under the one-shot exception. Make the mutation target explicit, avoid 
 # MUTATES PRODUCTION: perform only the exact user-requested change.
 # Verify the environment, target ID, current value, and intended new value before running.
 ```
+
+Print the before-values, prepare a ready undo snippet (handed over only on request), and print a ticket-ready record of what changed.
 
 Do not append a second mutation or automatic retry. Any follow-up mutation requires a new explicit request.
 

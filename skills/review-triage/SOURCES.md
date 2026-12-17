@@ -330,3 +330,7 @@ Source: the same mining of about 190 persisted reviews and triage logs recorded 
 ## Ticket via create-ticket (2026-12-04)
 
 User-directed: triage sessions kept producing follow-up tickets with no shared format. **Ticket** now calls the new `create-ticket` skill in caller mode: a local ticket file under the review's Work-ID (its path satisfies the deferral-needs-a-ticket rule), Step mode reviews inline, Table mode drafts during execution and reviews at end of run, and one publish question follows the final summary. Published URLs are logged and cited in code-host replies. Autopilot still parks Ticket rows. Fallback when `create-ticket` is missing: the old drafted title/body in `triage.md`.
+
+## Stay on the problem (2026-12-17)
+
+User-approved from session lessons. Added **Stay on the problem** (record origin plus production evidence or `no reports found`; long-standing unreported pre-existing items become Skip or separate-PR candidates, not PR growth or a default Ticket; prefer the simplest fix), **Flag PR growth** (state what each fix adds; stop for cost versus benefit when fixes spread or re-reviews find triage-induced defects), and a rule to run or hand over a frequency query before a rarity-based Skip or reply. Evidence: one PR grew through several triage rounds into unrelated race fixes, API-version rollback and a shared helper, until the reviewer asked for a much smaller fix and it was rebuilt; users asked repeatedly whether items were pre-existing or worth the time; a rarity Skip was posted and later reversed by a production count.
