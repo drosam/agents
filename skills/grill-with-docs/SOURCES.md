@@ -54,6 +54,17 @@ Term conflict challenged before proceeding; "account" resolved to Customer writt
 - `quick_validate.py --skill-class workflow-process --strict-depth`: exit 1, `ModuleNotFoundError: No module named 'yaml'`; not installed by policy.
 - Interview quality and inline-write behavior not exercised at runtime.
 
+## Discussion-mode iteration (22 Dec)
+
+- Example intake: **negative + fix**, human-verified, from a long grill on a product repository's design work item (anonymized; notes file in that repo's work area).
+  - Negative: rounds 1-8 were batched interactive question rounds. The user said the skill "was always asking", wanted one question at a time to focus, and in one topic rejected the option list ("this is not what i say"), asked to stop the question tool, talk it through, and give the best approach as a solutions architect fitting the repo.
+  - Negative: one answer was voided because a stated fact was wrong (columns checked in model files, not the schema); a decisive repo precedent (a domain table that rows reference) was found only after several turns.
+  - Fix (positive): after switching to plain discussion with a verdict, proposal, cost and one question per turn, five decisions settled quickly; the notes captured proposals, corrections and the user's ideas, which the user wants reused for specs and plans.
+- Behavior delta: replaced batched rounds with one question per turn at the same depth; each question carries facts, repo precedent, options, recommendation, challenge and still uses the interactive question tool. Pushback, rejected options, a user idea, or "what is best?" switches to plain-reply discussion until agreement, then questions resume. User ideas assessed as stated; wrong fact voids dependent decisions. Notes update after every state-changing turn, gain `Topics` and `Discussion log`, standalone decision entries, and `research/<topic>.md` for bulk. `to-feature-spec` and `create-plan` now read `notes.md` when present.
+- Correction (same day): a first draft made plain discussion the default and limited the question tool to crisp picks. The user rejected it: keep the same level and detail of questions, only one by one, and discuss only when a point needs it.
+- Working replay (desk): the rejected-options turn now switches to discussion with a verdict, then resumes questions - improved. Batched round 1 becomes sequential single questions with the same coverage - improved. Wrong-fact case now voids and reopens explicitly - improved.
+- Holdout replay (desk): Work-ID identity question still precedes notes - unchanged. ADR offers stay sparse - unchanged. Glossary writes inline - unchanged. Interview quality not exercised at runtime.
+
 ## Runtime-neutral question wording (2026-11-18)
 
 User-approved wording change: replaced "question tool" with "ask the user interactively" / "interactive question" so the skill does not depend on one agent runtime's tool name. Behavior unchanged: still ask even for one candidate, and report a blocker when asking is unavailable. Related review-triage iteration: thinking-only tool calls hid content the agent called "shown above".

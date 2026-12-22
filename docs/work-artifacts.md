@@ -32,7 +32,8 @@ All paths below are relative to `<work-area>`, not the current worktree, this re
   work/<work-id>/
     spec.md                       # what and why; acceptance criteria
     plan.md                       # how; design, constraints, validation
-    notes.md                      # grill-with-docs interview recovery notes
+    notes.md                      # grill-with-docs discussion record; input for spec/plan
+    research/<topic>.md           # bulky grill research linked from notes.md
     tickets/index.md              # breakdown outline, statuses, coverage; Follow-ups section
     tickets/NN-<slug>.md          # one reviewed ticket per file (breakdown or create-ticket)
     diagrams/NN-<slug>.svg        # engineering-diagrams output; diagrams/README.md maps sources
@@ -61,7 +62,7 @@ This convention governs generated working documents, not application source, tes
 | `create-ticket` | Draft one or a few tickets (bug, feature, chore, spike), dedupe, review, then optionally publish; ticket format and publishing used by breakdown and review-triage | `<work-area>/work/<work-id>/tickets/NN-<slug>.md`, `## Follow-ups` in `tickets/index.md` |
 | `engineering-diagrams` | Draw, update or review SVG diagrams grounded in the selected spec/plan | `<work-area>/work/<work-id>/diagrams/` |
 | `infographic` | One-image visual summary of a spec, plan, PR, session or text | `<work-area>/work/<work-id or slug>/infographic/` |
-| `grill-with-docs` | Challenge design, settle terms, offer significant ADRs | `<work-area>/work/<work-id>/notes.md`, `<work-area>/context/` and `decisions/` |
+| `grill-with-docs` | Grill design one question at a time, discuss to agreement when needed, settle terms, offer significant ADRs | `<work-area>/work/<work-id>/notes.md`, `<work-area>/context/` and `decisions/` |
 
 Plan -> spec -> tickets is optional. A spec can precede its plan; simple work can have neither. Planning, document selection, and design approval never imply implementation approval.
 
