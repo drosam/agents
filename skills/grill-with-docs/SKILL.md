@@ -38,7 +38,7 @@ Grill thoroughly: cover every branch and edge case with detailed questions, aske
 5. Switch to discussion when the user pushes back, rejects the options, brings their own idea, asks for your opinion or "what is best?", or the point is too entangled for options. Then talk in plain replies: engage with the user's idea as stated, do not squeeze it into an option list, concede when right, hold with evidence when wrong, give a verdict, not a menu. Continue until you agree or the user parks it, record the outcome, then resume one-by-one questions with the next point.
 6. Facts are your job: discover them with bounded exploration. Use a worker when useful and available; otherwise inspect directly. Decisions are the user's; a decision is settled only when the user accepts it. Blocked tools are a blocked prerequisite, not permission to guess or retry endlessly.
 7. If a fact you stated proves wrong, say so at once, mark decisions that relied on it void in the notes, and reopen them.
-8. Sync notes after each answer or agreement, then take the next point. Honor a user timebox.
+8. After each answer, agreement, or new code finding, sync notes and update the topic list: add topics it opened, drop ones it made moot, reorder by prerequisite. Check the code again when an answer raises a new factual unknown. Write the next question only then, from the updated list; never draft questions ahead. Honor a user timebox.
 9. Stop when topics are settled, the user stops, or remaining assumptions are explicitly accepted.
 
 ## Domain discipline (during every turn)
